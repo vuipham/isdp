@@ -1,0 +1,75 @@
+Mon Dec  7 12:07:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   55C    P8             12W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+certifi==2022.12.7
+charset-normalizer==2.1.1
+clip @ git+https://github.com/openai/CLIP.git@a9b1bf5920416aaeaec965c25dd9e8f98c864f16
+cmake==3.25.0
+contourpy==1.3.2
+cycler==0.12.1
+filelock==4.1.0
+fonttools==4.65.0
+fsspec==2026.9.0
+ftfy==6.3.1
+hf-xet==1.8.0
+huggingface-hub==0.36.2
+idna==3.4
+imageio==2.38.0
+jinja2==3.1.6
+kiwisolver==1.5.1
+lazy-loader==0.6
+lit==15.0.7
+markupsafe==3.0.3
+matplotlib==3.7.5
+mpmath==1.3.0
+networkx==3.4.2
+numpy==1.24.2
+packaging==26.4
+pandas==2.0.3
+pillow==9.4.0
+pyarrow==14.0.2
+pyparsing==3.3.3
+python-dateutil==3.0.0
+pytz==2026.6
+pywavelets==1.8.0
+pyyaml==6.0.4
+regex==2026.9.29
+requests==2.28.1
+scikit-image==0.21.0
+scipy==1.15.3
+setuptools==69.5.1
+six==1.17.0
+sympy==1.14.0
+tifffile==2025.5.10
+tokenizers==0.13.3
+torch==2.0.0+cu118
+torchvision==0.15.1+cu118
+tqdm==4.70.1
+transformers==4.26.1
+triton==2.0.0
+typing-extensions==4.16.0
+tzdata==2026.6
+urllib3==1.26.13
+wcwidth==0.9.6
