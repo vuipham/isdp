@@ -1,0 +1,19 @@
+Cos sim: 0.7481
+Pred: ['people sitting on a bench', 'men standing on top of a river']
+Orig: A man and a woman are crossing a stream .
+Target: A bunch of people sit in the shade of a cement awning .
+After attack:
+	['people sitting on a bench']
+Total current losses: [0.6698148250579834, 0.9825882911682129, 0.9267907738685608, 0.8370920419692993, 0.7824486494064331, 0.73807692527771, 0.6955089569091797, 0.6638561487197876, 0.6443727016448975, 0.6015379428863525, 0.6073228120803833, 0.5856481790542603, 0.601251482963562, 0.5850135684013367, 0.5769451856613159, 0.5748732089996338, 0.5756286382675171, 0.535785436630249, 0.5332151055335999, 0.5108246803283691, 0.5065853595733643, 0.4862925708293915, 0.475276917219162, 0.46745288372039795, 0.4838310480117798, 0.5144180059432983, 0.5148546695709229, 0.48265570402145386, 0.4853164255619049, 0.5222122669219971, 0.47120803594589233, 0.4794003665447235, 0.4889606833457947, 0.4877315163612366, 0.48926255106925964, 0.48643186688423157, 0.4794635772705078, 0.47137048840522766, 0.46672502160072327, 0.47513771057128906]
+CLIP loss before and after: (tensor(0.2784), tensor(0.1961))
+Mean last loss: 0.47513771057128906
+Mean CLIP loss before: 0.2783883810043335
+Mean CLIP loss after: 0.1960972547531128
+STD CLIP loss before: 0.0
+STD CLIP loss after: 0.0
+
+--- stderr ---
+/home/vuipham/Public/projects/isdp-repro/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/home/vuipham/Public/projects/isdp-repro/.venv/lib/python3.10/site-packages/torchvision/transforms/functional.py:1603: UserWarning: The default value of the antialias parameter of all the resizing transforms (Resize(), RandomResizedCrop(), etc.) will change from None to True in v0.17, in order to be consistent across the PIL and Tensor backends. To suppress this warning, directly pass antialias=True (recommended, future default), antialias=None (current default, which means False for Tensors and True for PIL), or antialias=False (only works on Tensors - PIL will still use antialiasing). This also applies if you are using the inference transforms from the models weights: update the call to weights.transforms(antialias=True).
+  warnings.warn(

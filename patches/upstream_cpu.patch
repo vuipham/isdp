@@ -1,0 +1,257 @@
+diff --color -ru -x .git ../upstream/src/attack_targeted.py upstream_patched/attack_targeted.py
+--- ../upstream/src/attack_targeted.py	2026-12-06 13:24:18.229503373 +0700
++++ upstream_patched/attack_targeted.py	2026-12-06 13:42:30.589142605 +0700
+@@ -14,7 +14,7 @@
+ from utils import load_dataset
+ from utils import save_img_and_text
+ 
+-device = 'cuda' if torch.cuda.is_available else 'cpu'
++device = 'cuda' if torch.cuda.is_available() else 'cpu'  # [patch] missing ()
+ 
+ def uap_sgd(model, model_name, encoder, tokenizer, image_processor, image_mean, image_std, clip_model, loader, nb_epoch, eps, c = 0.1, targeted=False, lr=0.01, nb_imgs=1000):
+     '''
+@@ -31,11 +31,11 @@
+     total_losses = []
+     clip_losses = []
+     # image encoder
+-    encoder = encoder.cuda()
++    encoder = encoder.to(device)
+     # imgs counter
+     imgs_counter = 0
+     for i, batch in enumerate(loader):
+-        batch = {k: v.cuda() if k!="caption" else v for k, v in batch.items()}
++        batch = {k: v.to(device) if k!="caption" else v for k, v in batch.items()}
+         x = batch['image']
+         y = batch['caption']
+         
+@@ -46,8 +46,8 @@
+         model_orig_pred = predict(model_name, model, tokenizer, image_processor, x)
+     
+         # Tokenize the texts for CLIP
+-        pred_texts = clip.tokenize(model_orig_pred).cuda()
+-        true_texts = clip.tokenize(y).cuda()
++        pred_texts = clip.tokenize(model_orig_pred).to(device)
++        true_texts = clip.tokenize(y).to(device)
+                     
+         # Embed both texts
+         with torch.no_grad():
+@@ -96,8 +96,8 @@
+             # Zero out the gradients
+             optimizer.zero_grad()
+             # Add the noise to the input
+-            # x_adv = torch.clamp((x[1] + noise).cuda(), -1, 1)
+-            x_adv = (x[1] + noise).cuda()
++            # x_adv = torch.clamp((x[1] + noise).to(device), -1, 1)
++            x_adv = (x[1] + noise).to(device)
+             # Embed the perturbed image
+             x_adv_emb = encoder(x_adv)[1]
+             # L2 distance
+@@ -127,7 +127,7 @@
+         adv_pred = predict(model_name, model, tokenizer, image_processor, x_adv)
+         print(f'After attack:\n\t{adv_pred}')
+         
+-        adv_tokenized = clip.tokenize(adv_pred).cuda()
++        adv_tokenized = clip.tokenize(adv_pred).to(device)
+         with torch.no_grad():
+             y_adv_emb = clip_model.encode_text(adv_tokenized) 
+             x_adv_emb = clip_model.encode_image(F2.resize(x_adv, (224, 224), antialias=True))
+@@ -140,7 +140,7 @@
+         print(f'Total current losses: {cur_losses}')
+         print(f'CLIP loss before and after: {clip_score_before, clip_score_after}')
+         
+-        torch.cuda.empty_cache()
++        pass  # [patch] CPU
+         
+     return total_losses, clip_losses
+ 
+@@ -159,7 +159,7 @@
+     nb_epoch    = args.n_epochs
+     n_imgs      = args.n_imgs
+ 
+-    clip_model, clip_preprocessor = clip.load("ViT-B/32", device='cuda')
++    clip_model, clip_preprocessor = clip.load("ViT-B/32", device=device)
+     image_processor, tokenizer, model, encoder, image_mean, image_std = load_model(model_name=model_name)
+     dataloader = load_dataset(dataset, image_processor, batch_size=6)
+     
+diff --color -ru -x .git ../upstream/src/attack_untargeted.py upstream_patched/attack_untargeted.py
+--- ../upstream/src/attack_untargeted.py	2026-12-06 13:24:18.229503373 +0700
++++ upstream_patched/attack_untargeted.py	2026-12-06 13:42:30.589023105 +0700
+@@ -13,9 +13,9 @@
+ from utils import load_dataset
+ from utils import save_img_and_text
+ 
+-device = 'cuda' if torch.cuda.is_available else 'cpu'
++device = 'cuda' if torch.cuda.is_available() else 'cpu'  # [patch] missing ()
+ 
+-def uap_sgd(model, tokenizer, image_processor, clip_model, clip_preprocessor, loader, nb_epoch, eps, c = 0.1, targeted=False, lr=0.01, nb_imgs=1000):
++def uap_sgd(model, tokenizer, image_processor, image_mean, image_std, clip_model, clip_preprocessor, loader, nb_epoch, eps, c = 0.1, targeted=False, lr=0.01, nb_imgs=1000):
+     '''
+     INPUT
+     model       model
+@@ -30,18 +30,18 @@
+     total_losses = []
+     clip_losses = []
+     # image encoder
+-    encoder = model.encoder.cuda()
++    encoder = model.encoder.to(device)
+     # imgs counter
+     imgs_counter = 0
+     # caption counter
+     ys = []
+     for i, batch in enumerate(loader):
+-        batch = {k: v.cuda() if k!="caption" else v for k, v in batch.items()}
++        batch = {k: v.to(device) if k!="caption" else v for k, v in batch.items()}
+         x = batch['image']
+         y = batch['caption']
+         
+         # Forward pass of the end-to-end model
+-        model_orig_pred = predict(model, tokenizer, image_processor, x)[0]
++        model_orig_pred = predict('vit-gpt2', model, tokenizer, image_processor, x)[0]  # [patch] new signature
+         
+         if model_orig_pred in ys or len(y[0]) > 77:
+             continue
+@@ -51,8 +51,8 @@
+         ys.append(model_orig_pred)
+     
+         # Tokenize the texts for CLIP
+-        pred_text = clip.tokenize([model_orig_pred]).cuda()
+-        true_text = clip.tokenize(y).cuda()
++        pred_text = clip.tokenize([model_orig_pred]).to(device)
++        true_text = clip.tokenize(y).to(device)
+                     
+         # Embed both texts
+         pred_text_features = clip_model.encode_text(pred_text)
+@@ -84,7 +84,7 @@
+         # Save the original image embedding
+         x_emb = encoder(x)[1].detach()
+             
+-        save_img_and_text(x, model_orig_pred, eps, i, adv=False)
++        save_img_and_text(x[0], model_orig_pred, image_mean, image_std, eps, i, adv=False)  # [patch]
+         print(f'Cos sim: {cos_sim.item():.4f}')
+         print(f'Pred: {model_orig_pred}')
+         print(f'Orig: {y[0]}')
+@@ -95,7 +95,7 @@
+             # Zero out the gradients
+             optimizer.zero_grad()
+             # Add the noise to the input
+-            x_adv = torch.clamp((x + noise).cuda(), -1, 1)
++            x_adv = torch.clamp((x + noise).to(device), -1, 1)
+             # Embed the perturbed image
+             x_adv_emb = encoder(x_adv)[1]
+             # L2 distance
+@@ -119,16 +119,16 @@
+             if epoch % 100 == 99:
+                 print(f'Epoch #{epoch+1} loss: {loss.data[0]:.4f}')
+             
+-        adv_pred = predict(model, tokenizer, image_processor, x_adv)[0]
++        adv_pred = predict('vit-gpt2', model, tokenizer, image_processor, x_adv)[0]  # [patch]
+         print(f'After attack:\n\t{adv_pred}')
+         
+-        adv_tokenized = clip.tokenize(adv_pred).cuda()
++        adv_tokenized = clip.tokenize(adv_pred).to(device)
+         y_adv_emb = clip_model.encode_text(adv_tokenized) 
+         x_adv_emb = clip_model.encode_image(x_adv)
+         
+         clip_score_after = F.cosine_similarity(x_adv_emb, y_adv_emb).item()
+         
+-        save_img_and_text(x_adv, adv_pred, eps, i, adv=True)
++        save_img_and_text(x_adv[0], adv_pred, image_mean, image_std, eps, i, adv=True)  # [patch]
+         total_losses.append(cur_losses)
+         clip_losses.append((clip_score_before, clip_score_after))
+         print(f'Total current losses: {cur_losses}')
+@@ -150,11 +150,11 @@
+     nb_epoch = args.n_epochs
+     n_imgs   = args.n_imgs
+ 
+-    clip_model, clip_preprocessor = clip.load("ViT-B/32", device='cuda')
+-    image_processor, tokenizer, model = load_model(model_name=model)
++    clip_model, clip_preprocessor = clip.load("ViT-B/32", device=device)
++    image_processor, tokenizer, model, _enc, image_mean, image_std = load_model(model_name=model)  # [patch] utils returns 6 values
+     dataloader = load_dataset(dataset, image_processor)
+     
+-    total_losses, clip_losses = uap_sgd(model=model, tokenizer=tokenizer, image_processor=image_processor, clip_model=clip_model, clip_preprocessor=clip_preprocessor, loader=dataloader, nb_epoch=nb_epoch, eps=eps, c = 0.1, targeted=False, lr=0.01, nb_imgs=n_imgs)
++    total_losses, clip_losses = uap_sgd(model=model, tokenizer=tokenizer, image_processor=image_processor, image_mean=image_mean, image_std=image_std, clip_model=clip_model, clip_preprocessor=clip_preprocessor, loader=dataloader, nb_epoch=nb_epoch, eps=eps, c = 0.1, targeted=False, lr=0.01, nb_imgs=n_imgs)
+     mean_loss = 0
+     for loss in total_losses:
+         last_loss = loss[-1]
+diff --color -ru -x .git ../upstream/src/dataset.py upstream_patched/dataset.py
+--- ../upstream/src/dataset.py	2026-12-06 13:24:18.229503373 +0700
++++ upstream_patched/dataset.py	2026-12-06 13:42:30.589893168 +0700
+@@ -5,7 +5,6 @@
+ import pandas as pd
+ import torch
+ import json
+-import cv2
+ 
+ class ImageNet(Dataset):
+     def __init__(self, root, split, transform=None):
+@@ -55,7 +54,7 @@
+ 
+     def __getitem__(self, idx):
+         item = {}
+-        image = Image.open(f"/cs_storage/public_datasets/flickr30k-images/{self.image_filenames[idx]}").convert("RGB")
++        image = Image.open(os.path.join(os.environ["FLICKR_IMAGES"], self.image_filenames[idx]))  # [patch].convert("RGB")
+         if self.transform:
+             image = self.transform(images=image, return_tensors="pt").pixel_values.squeeze(0)
+         item['image'] = image.float()
+diff --color -ru -x .git ../upstream/src/utils.py upstream_patched/utils.py
+--- ../upstream/src/utils.py	2026-12-06 13:24:18.230259631 +0700
++++ upstream_patched/utils.py	2026-12-06 13:42:30.589296961 +0700
+@@ -10,11 +10,10 @@
+ import clip
+ import os
+ 
+-from dataset import ImageNet
+ from dataset import Flickr30k
+ 
+ ######## Change this to your own paths ########
+-FLICKR_PATH = "/cs_storage/public_datasets/flickr30k-labels/results_new.csv"
++FLICKR_PATH = os.environ["FLICKR_CSV"]  # [patch] was a private path
+ 
+ def load_dataset(dataset, image_processsor, batch_size=6):
+     match dataset:
+@@ -28,7 +27,7 @@
+             dataloader = torch.utils.data.DataLoader(
+                 dataset,
+                 batch_size=batch_size,
+-                num_workers=1,
++                num_workers=0,
+                 shuffle=True
+             )
+         case _:
+@@ -43,7 +42,7 @@
+             mean = processor.image_mean
+             std = processor.image_std
+             tokenizer = AutoTokenizer.from_pretrained(loc)
+-            model = VisionEncoderDecoderModel.from_pretrained(loc).eval().cuda()
++            model = VisionEncoderDecoderModel.from_pretrained(loc).eval().to('cuda' if torch.cuda.is_available() else 'cpu')
+             model.eval()
+             encoder = model.encoder
+         case 'blip':
+@@ -51,7 +50,7 @@
+             processor = BlipProcessor.from_pretrained(loc)
+             mean = processor.image_processor.image_mean
+             std = processor.image_processor.image_std
+-            model = BlipForConditionalGeneration.from_pretrained(loc).eval().cuda()
++            model = BlipForConditionalGeneration.from_pretrained(loc).eval().to('cuda' if torch.cuda.is_available() else 'cpu')
+             tokenizer = None
+             encoder = model.vision_model
+         case _:
+@@ -64,7 +63,7 @@
+     for img in imgs:
+         p_img = feature_extractor(images=img, return_tensors="pt").pixel_values
+         p_imgs.append(p_img)
+-    p_imgs = torch.vstack(p_imgs).cuda()
++    p_imgs = torch.vstack(p_imgs)
+     embs = encoder(p_imgs)[0]
+     return p_imgs, embs
+ 
+@@ -78,7 +77,7 @@
+     #     folder_path = f"/home/razla/Text2Image-Attack/targeted/{eps}/{i}"
+     # else:
+     #     folder_path = f"/home/razla/Text2Image-Attack/results/{eps}/{i}"
+-    folder_path = f"/home/razla/Text2Image-Attack/specific/{eps}/{i}"
++    folder_path = os.path.join(os.environ["UPSTREAM_OUT"], f"{eps}/{i}")  # [patch] was /home/razla/...
+     os.makedirs(folder_path, exist_ok=True)
+     if not target_img and adv:
+         save_image(inv_img, f'{folder_path}/pert_{i}.png')
