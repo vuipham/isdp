@@ -1,0 +1,127 @@
+{
+  "seed": 2,
+  "k": 8,
+  "tau": 0.7,
+  "stats": {
+    "seen": 36,
+    "skip_len": 8,
+    "skip_tau": 12,
+    "pass_rate": 0.5714
+  },
+  "sources": [
+    {
+      "img_id": "1679",
+      "filename": "146758244.jpg",
+      "gt": "A baby outside looking up at a leave .",
+      "pred": "a baby is sitting in the back seat of a car",
+      "cos_pred_gt": 0.7199
+    },
+    {
+      "img_id": "3190",
+      "filename": "2070798293.jpg",
+      "gt": "A little girl jumping on a couch .",
+      "pred": "a girl jumping in the air while playing a video game",
+      "cos_pred_gt": 0.7587
+    },
+    {
+      "img_id": "2582",
+      "filename": "1835319755.jpg",
+      "gt": "A person using a bike to carry food in plastic bags .",
+      "pred": "a man riding a bike down a street",
+      "cos_pred_gt": 0.762
+    },
+    {
+      "img_id": "3512",
+      "filename": "2113996953.jpg",
+      "gt": "A lady sitting on the round with two baskets of bananas in front of her .",
+      "pred": "a woman sitting on a bench with a basket of bananas",
+      "cos_pred_gt": 0.8886
+    },
+    {
+      "img_id": "2306",
+      "filename": "171486070.jpg",
+      "gt": "A man in a gray shirt is drilling into a silver can .",
+      "pred": "a man is holding a bottle up to a pot",
+      "cos_pred_gt": 0.7213
+    },
+    {
+      "img_id": "2493",
+      "filename": "180209719.jpg",
+      "gt": "A man cooking at a restaurant in front of diners .",
+      "pred": "a man in a chef outfit cooking food on a stove top",
+      "cos_pred_gt": 0.8169
+    },
+    {
+      "img_id": "169",
+      "filename": "1056338697.jpg",
+      "gt": "A woman is signaling is to traffic  as seen from behind .",
+      "pred": "a woman standing on a street with her arms outstretched",
+      "cos_pred_gt": 0.8133
+    },
+    {
+      "img_id": "2533",
+      "filename": "1813597483.jpg",
+      "gt": "A dog jumps over a log in the woods .",
+      "pred": "a black dog standing on top of a log",
+      "cos_pred_gt": 0.7842
+    }
+  ],
+  "targets": [
+    {
+      "img_id": "2273",
+      "filename": "170258785.jpg",
+      "gt": "Two men in orange uniforms picking up trash .",
+      "pred": "two men working on a construction project on a city street",
+      "cos_pred_gt": 0.722
+    },
+    {
+      "img_id": "478",
+      "filename": "1152274630.jpg",
+      "gt": "Two men and a woman sit in front of a tree and have a snack .",
+      "pred": "a man and a woman sitting on a pile of dirt",
+      "cos_pred_gt": 0.7356
+    },
+    {
+      "img_id": "159",
+      "filename": "105335409.jpg",
+      "gt": "A mass transit person making an announcement .",
+      "pred": "a man on a bus driving down the street",
+      "cos_pred_gt": 0.786
+    },
+    {
+      "img_id": "2219",
+      "filename": "1676601498.jpg",
+      "gt": "two people leaning over a green railing with the ocean in the background",
+      "pred": "a man and a woman standing on a bridge looking at the water",
+      "cos_pred_gt": 0.7246
+    },
+    {
+      "img_id": "2145",
+      "filename": "1629549272.jpg",
+      "gt": "A crowd of possible supporters or protesters holding signs and fliers up .",
+      "pred": "a crowd of people standing on the side of a street",
+      "cos_pred_gt": 0.7608
+    },
+    {
+      "img_id": "3335",
+      "filename": "2090327868.jpg",
+      "gt": "A woman stands with two children near a decorated bull statue .",
+      "pred": "a woman and child standing next to a statue of a cow",
+      "cos_pred_gt": 0.7961
+    },
+    {
+      "img_id": "1451",
+      "filename": "1417637704.jpg",
+      "gt": "two young children sitting in the trunk of a car",
+      "pred": "two little girls sitting in a car in the back of a truck",
+      "cos_pred_gt": 0.8105
+    },
+    {
+      "img_id": "996",
+      "filename": "1313693129.jpg",
+      "gt": "Two people stand by the water 's edge .",
+      "pred": "a man and woman standing next to each other on a lake",
+      "cos_pred_gt": 0.8474
+    }
+  ]
+}

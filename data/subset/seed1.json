@@ -1,0 +1,127 @@
+{
+  "seed": 1,
+  "k": 8,
+  "tau": 0.7,
+  "stats": {
+    "seen": 37,
+    "skip_len": 13,
+    "skip_tau": 8,
+    "pass_rate": 0.6667
+  },
+  "sources": [
+    {
+      "img_id": "962",
+      "filename": "1304961697.jpg",
+      "gt": "Two children on surfboards wave to each other .",
+      "pred": "a man and a woman on a surfboard in the water",
+      "cos_pred_gt": 0.8689
+    },
+    {
+      "img_id": "1789",
+      "filename": "1496289999.jpg",
+      "gt": "A rock climber climbs a steep mountain .",
+      "pred": "a person on a rock climbing up the side of a mountain",
+      "cos_pred_gt": 0.9416
+    },
+    {
+      "img_id": "2516",
+      "filename": "1808370027.jpg",
+      "gt": "A dog swims towards a waterfall .",
+      "pred": "a dog swimming in a pool of water",
+      "cos_pred_gt": 0.8562
+    },
+    {
+      "img_id": "3347",
+      "filename": "2090997177.jpg",
+      "gt": "A black dog bounds across the sand .",
+      "pred": "a black dog walking across a sandy beach",
+      "cos_pred_gt": 0.8835
+    },
+    {
+      "img_id": "1936",
+      "filename": "154871781.jpg",
+      "gt": "Two boys are kicking a ball to each other in the park .",
+      "pred": "a man and a woman playing frisbee in a park",
+      "cos_pred_gt": 0.748
+    },
+    {
+      "img_id": "2280",
+      "filename": "170525554.jpg",
+      "gt": "Two photographers in a crowd are taking pictures in different directions .",
+      "pred": "a man holding a camera while standing in front of a crowd",
+      "cos_pred_gt": 0.7734
+    },
+    {
+      "img_id": "2315",
+      "filename": "171822522.jpg",
+      "gt": "A boy kicking a soccer ball and other kids waiting in line .",
+      "pred": "young men playing a game of frisbee",
+      "cos_pred_gt": 0.701
+    },
+    {
+      "img_id": "2322",
+      "filename": "172092464.jpg",
+      "gt": "Blond boy waterskiing .",
+      "pred": "a man is water skiing on a lake",
+      "cos_pred_gt": 0.8582
+    }
+  ],
+  "targets": [
+    {
+      "img_id": "1278",
+      "filename": "1383840121.jpg",
+      "gt": "The brown dog is laying down on a blue sheet .",
+      "pred": "a brown dog laying on top of a bed",
+      "cos_pred_gt": 0.7511
+    },
+    {
+      "img_id": "2941",
+      "filename": "200269546.jpg",
+      "gt": "They are on the beach in swimming suits .",
+      "pred": "a man and a woman standing on a beach",
+      "cos_pred_gt": 0.7384
+    },
+    {
+      "img_id": "1987",
+      "filename": "156453471.jpg",
+      "gt": "Two men trying to build something together  while having fun .",
+      "pred": "two men are working on a wooden table",
+      "cos_pred_gt": 0.8385
+    },
+    {
+      "img_id": "803",
+      "filename": "126762293.jpg",
+      "gt": "A man is jumping over some gymnastics equipment .",
+      "pred": "a man on a skateboard jumping over a table",
+      "cos_pred_gt": 0.7802
+    },
+    {
+      "img_id": "1173",
+      "filename": "1356543628.jpg",
+      "gt": "Young girl carrying camping gear and a stuffed brown dog .",
+      "pred": "a young girl holding a stuffed animal in a park",
+      "cos_pred_gt": 0.7271
+    },
+    {
+      "img_id": "1372",
+      "filename": "140430106.jpg",
+      "gt": "A dog is running along a beach on a sunny day .",
+      "pred": "a brown horse walking on a beach next to the ocean",
+      "cos_pred_gt": 0.7329
+    },
+    {
+      "img_id": "527",
+      "filename": "1167144956.jpg",
+      "gt": "A man practicing karate moves in the air .",
+      "pred": "a woman jumping in the air to catch a frisbee",
+      "cos_pred_gt": 0.7253
+    },
+    {
+      "img_id": "857",
+      "filename": "128395941.jpg",
+      "gt": "Two people riding bikes next to a railroad .",
+      "pred": "two people riding bicycles down a train track",
+      "cos_pred_gt": 0.9425
+    }
+  ]
+}

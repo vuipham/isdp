@@ -1,0 +1,127 @@
+{
+  "seed": 0,
+  "k": 8,
+  "tau": 0.7,
+  "stats": {
+    "seen": 52,
+    "skip_len": 17,
+    "skip_tau": 19,
+    "pass_rate": 0.4571
+  },
+  "sources": [
+    {
+      "img_id": "2139",
+      "filename": "162743064.jpg",
+      "gt": "a brown dog is leaping into the air to catch a ball .",
+      "pred": "a dog jumping in the air to catch a frisbee",
+      "cos_pred_gt": 0.8162
+    },
+    {
+      "img_id": "2428",
+      "filename": "178249309.jpg",
+      "gt": "A man is throwing something into the road .",
+      "pred": "a man standing on a sidewalk with a cell phone",
+      "cos_pred_gt": 0.7047
+    },
+    {
+      "img_id": "3139",
+      "filename": "2061588118.jpg",
+      "gt": "A man and a woman are crossing a stream .",
+      "pred": "men standing on top of a river",
+      "cos_pred_gt": 0.7606
+    },
+    {
+      "img_id": "2140",
+      "filename": "162759228.jpg",
+      "gt": "The two soccer players were focused on the game .",
+      "pred": "young girls playing a game of soccer",
+      "cos_pred_gt": 0.7647
+    },
+    {
+      "img_id": "1547",
+      "filename": "143552697.jpg",
+      "gt": "Man on motorcycle riding in dry field wearing a helmet and backpack",
+      "pred": "a man riding a dirt bike down a hill",
+      "cos_pred_gt": 0.813
+    },
+    {
+      "img_id": "3529",
+      "filename": "2116381816.jpg",
+      "gt": "A man holding a plastic bag is standing in a doorway .",
+      "pred": "a man standing in front of a red door",
+      "cos_pred_gt": 0.7616
+    },
+    {
+      "img_id": "202",
+      "filename": "106959209.jpg",
+      "gt": "Man with gray hair and a black outfit riding a white horse .",
+      "pred": "a man riding on the back of a horse",
+      "cos_pred_gt": 0.771
+    },
+    {
+      "img_id": "2846",
+      "filename": "19541210.jpg",
+      "gt": "A young boy plays in a shallow stream .",
+      "pred": "a young man standing in the water with a fish in his mouth",
+      "cos_pred_gt": 0.7927
+    }
+  ],
+  "targets": [
+    {
+      "img_id": "591",
+      "filename": "1191939974.jpg",
+      "gt": "A man in the hard hat and work gloves is holding some metal part .",
+      "pred": "a man working on a machine in a factory",
+      "cos_pred_gt": 0.7838
+    },
+    {
+      "img_id": "2393",
+      "filename": "1763020597.jpg",
+      "gt": "A bunch of people sit in the shade of a cement awning .",
+      "pred": "people sitting on a bench",
+      "cos_pred_gt": 0.7356
+    },
+    {
+      "img_id": "2786",
+      "filename": "193596215.jpg",
+      "gt": "A man in black shorts is walking down the sidewalk .",
+      "pred": "a person walking down the street with a skateboard",
+      "cos_pred_gt": 0.7986
+    },
+    {
+      "img_id": "1172",
+      "filename": "135613639.jpg",
+      "gt": "Two kids sit Indian-style  staring at the ground .",
+      "pred": "a man and a woman sitting next to each other",
+      "cos_pred_gt": 0.7318
+    },
+    {
+      "img_id": "1756",
+      "filename": "148512773.jpg",
+      "gt": "Two people sit upon large rocks next to a river .",
+      "pred": "two people sitting on a rock near a river",
+      "cos_pred_gt": 0.9397
+    },
+    {
+      "img_id": "1101",
+      "filename": "134206.jpg",
+      "gt": "A crowd cheers on a baseball team .",
+      "pred": "a baseball game is being played in a stadium",
+      "cos_pred_gt": 0.8584
+    },
+    {
+      "img_id": "1984",
+      "filename": "156377245.jpg",
+      "gt": "Boy sleeping while reading book .",
+      "pred": "a young boy sitting on a bed reading a book",
+      "cos_pred_gt": 0.8395
+    },
+    {
+      "img_id": "97",
+      "filename": "10287332.jpg",
+      "gt": "Two men on a rooftop while another man stands atop a ladder watching them",
+      "pred": "two men standing on top of a building",
+      "cos_pred_gt": 0.8802
+    }
+  ]
+}
